@@ -6,3 +6,4 @@ obj/
 __pycache__/
 .env
 .conversas/
+_site/

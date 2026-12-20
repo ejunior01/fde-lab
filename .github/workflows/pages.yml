@@ -1,0 +1,45 @@
+# Publica o site de docs/ no GitHub Pages, com o mesmo Jekyll 4 usado localmente.
+# Requer: Settings → Pages → Source: GitHub Actions.
+name: site
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Instalar o Jekyll
+        run: gem install jekyll -v 4.4.1 && gem install kramdown-parser-gfm
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Gerar o site
+        working-directory: docs
+        run: jekyll build --baseurl "${{ steps.pages.outputs.base_path }}" -d ../_site
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
