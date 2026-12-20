@@ -12,6 +12,16 @@
     - titulo: Tipos de LLMs, principais modelos e modelos locais
       url: /modulo-01/tipos-de-llms-e-modelos-locais/
 
+- titulo: "Módulo 03 · Context Engineering"
+  url: /modulo-03/
+  paginas:
+    - titulo: Anatomia e seleção do contexto
+      url: /modulo-03/anatomia-e-selecao-de-contexto/
+    - titulo: Memória, compactação e sumarização
+      url: /modulo-03/memoria-e-compactacao/
+    - titulo: Orçamento de tokens e handoffs
+      url: /modulo-03/orcamento-de-tokens-e-handoffs/
+
 - titulo: "Módulo 08 · Construção de agentes"
   url: /modulo-08/
   paginas:
