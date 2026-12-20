@@ -22,6 +22,16 @@
     - titulo: Orçamento de tokens e handoffs
       url: /modulo-03/orcamento-de-tokens-e-handoffs/
 
+- titulo: "Módulo 09 · RAG"
+  url: /modulo-09/
+  paginas:
+    - titulo: Ingestão, chunking e embeddings
+      url: /modulo-09/ingestao-chunking-e-embeddings/
+    - titulo: Vector stores, busca híbrida e reranking
+      url: /modulo-09/busca-hibrida-e-reranking/
+    - titulo: Citações, avaliação e falhas
+      url: /modulo-09/citacoes-avaliacao-e-falhas/
+
 - titulo: "Módulo 08 · Construção de agentes"
   url: /modulo-08/
   paginas:

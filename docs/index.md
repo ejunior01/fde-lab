@@ -19,6 +19,7 @@ Material de estudo sobre como LLMs funcionam por dentro e como construir sistema
   <a class="cartao" href="{{ '/modulo-01/janela-de-contexto-preco-e-cache/' | relative_url }}"><strong>Janela de contexto, preço e cache</strong><span>O que conta na janela, por que contexto demais piora e como o cache corta custo.</span></a>
   <a class="cartao" href="{{ '/modulo-01/tipos-de-llms-e-modelos-locais/' | relative_url }}"><strong>Tipos de LLMs e modelos locais</strong><span>Base, instruct, raciocínio, MoE, pesos abertos, quantização e Ollama em .NET.</span></a>
   <a class="cartao" href="{{ '/modulo-03/anatomia-e-selecao-de-contexto/' | relative_url }}"><strong>Context Engineering</strong><span>Selecionar, lembrar, resumir e dividir o contexto de agentes, com orçamento de tokens.</span></a>
+  <a class="cartao" href="{{ '/modulo-09/busca-hibrida-e-reranking/' | relative_url }}"><strong>RAG com busca híbrida</strong><span>pgvector, BM25, RRF, reranking, Contextual Retrieval e citações.</span></a>
   <a class="cartao" href="{{ '/modulo-08/microsoft-agent-framework/' | relative_url }}"><strong>Microsoft Agent Framework</strong><span>Agentes, ferramentas, aprovação, workflows e checkpoints, com os problemas reais encontrados.</span></a>
 </div>
 
@@ -30,7 +31,7 @@ A trilha segue a ementa da formação de IA da branas.io, na ordem que faz mais 
 |---|---|---|
 | 1 | [01 · LLMs]({{ '/modulo-01/' | relative_url }}) | <span class="selo ok">3 unidades</span> |
 | 2 | [03 · Context Engineering]({{ '/modulo-03/' | relative_url }}) | <span class="selo ok">3 unidades</span> |
-| 3 | 09 · RAG | Em breve |
+| 3 | [09 · RAG]({{ '/modulo-09/' | relative_url }}) | <span class="selo ok">3 unidades</span> |
 | 4 | 06 · MCP | Em breve |
 | 5 | 04 · Rules e 05 · Skills | Em breve |
 | 6 | 07 · Spec-Driven Development | Em breve |
