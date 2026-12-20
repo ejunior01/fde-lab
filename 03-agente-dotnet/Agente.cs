@@ -2,8 +2,6 @@ using System.Text.Json.Nodes;
 
 namespace AgenteLoja;
 
-public record Resposta(string Texto, IReadOnlyList<string> FerramentasUsadas);
-
 /// <summary>Um agente é isto: chamar o modelo em loop, executando as ferramentas que ele pedir.</summary>
 public class Agente(ClaudeClient cliente, Ferramentas ferramentas, Action<string>? log = null)
 {

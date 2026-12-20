@@ -27,7 +27,7 @@ switch (args.FirstOrDefault())
         return Avaliacao.Busca(casos, busca) ? 0 : 1;
 
     case "eval":
-        return CriarCliente() is { } c ? (await Avaliacao.AgenteAsync(casos, c, busca) ? 0 : 1) : 2;
+        return CriarCliente() is { } c ? await AvaliarAsync(c) : 2;
 
     case null:
         return CriarCliente() is { } cliente ? await ConversarAsync(cliente) : 2;
@@ -35,6 +35,14 @@ switch (args.FirstOrDefault())
     default:
         Console.Error.WriteLine("Comandos: (nenhum) | busca \"pergunta\" | eval-busca | eval");
         return 2;
+}
+
+async Task<int> AvaliarAsync(ClaudeClient cliente)
+{
+    bool passou = await Avaliacao.AgenteAsync(casos,
+        () => new Agente(cliente, new Ferramentas(busca, "C-01", confirmar: _ => true)).ResponderAsync);
+    Console.WriteLine($"Tokens: {cliente.TokensEntrada} de entrada, {cliente.TokensSaida} de saída");
+    return passou ? 0 : 1;
 }
 
 async Task<int> ConversarAsync(ClaudeClient cliente)

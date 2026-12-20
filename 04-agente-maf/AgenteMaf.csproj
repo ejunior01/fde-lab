@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AgenteLoja</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI" Version="1.29.0" />
+    <PackageReference Include="Microsoft.Agents.AI.Anthropic" Version="1.29.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Busca, evals e documentos vêm do exemplo 03: mesma prova para os dois agentes. -->
+    <Compile Include="../03-agente-dotnet/BuscaBm25.cs;../03-agente-dotnet/Avaliacao.cs" LinkBase="Compartilhado" />
+    <None Include="../03-agente-dotnet/dados/**" LinkBase="dados" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../03-agente-dotnet/evals/**" LinkBase="evals" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
