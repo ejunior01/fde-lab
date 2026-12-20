@@ -38,7 +38,7 @@ A trilha segue a ementa da formação de IA da branas.io, na ordem que faz mais 
 | 4 | [06 · MCP]({{ '/modulo-06/' | relative_url }}) | <span class="selo ok">3 unidades</span> e 1 exemplo |
 | 5 | [04 · Rules]({{ '/modulo-04/' | relative_url }}) e [05 · Skills]({{ '/modulo-05/' | relative_url }}) | <span class="selo ok">2 + 2 unidades</span> |
 | 6 | [07 · Spec-Driven Development]({{ '/modulo-07/' | relative_url }}) | <span class="selo ok">2 unidades e 1 spec</span> |
-| 7 | [08 · Construção de agentes]({{ '/modulo-08/' | relative_url }}) | <span class="selo ok">1 unidade</span> e 6 exemplos |
+| 7 | [08 · Construção de agentes]({{ '/modulo-08/' | relative_url }}) | <span class="selo ok">6 unidades</span> e 8 exemplos |
 | 8 | 02 · Harness, 10 · Second Brain, 11 · OpenClaw, 12 · Hermes | Em breve |
 
 > **Por que nessa ordem**

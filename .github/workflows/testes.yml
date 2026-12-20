@@ -1,0 +1,61 @@
+# Roda os testes que não precisam de chave de API. Nenhum segredo é usado.
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Compilar 01 e 03 a 07 e 09 (avisos viram erro)
+        run: |
+          for d in 01-mini-llm-csharp 03-agente-dotnet 04-agente-maf 05-workflow-maf 06-whatsapp-checkpoints 07-mcp-servidor 09-observabilidade; do
+            dotnet build "$d" -warnaserror -nologo -v q
+          done
+      - name: RAG (deve dar 20/20)
+        run: dotnet run --project 03-agente-dotnet --no-build -- eval-busca
+      - name: Orçamento de tokens (spec 001)
+        run: dotnet run --project 03-agente-dotnet --no-build -- testar-orcamento
+      - name: Grafo do workflow de handoff
+        run: dotnet run --project 05-workflow-maf --no-build -- grafo
+      - name: Servidor MCP
+        run: dotnet run --project 07-mcp-servidor --no-build -- testar
+      - name: Observabilidade
+        run: dotnet run --project 09-observabilidade --no-build
+
+  typescript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 08-agente-ts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run tipos
+      - run: npm run testar
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mini-GPT em Python (só verifica a sintaxe; o treino leva minutos)
+        run: python -m py_compile 02-mini-llm-python/mini_llm.py

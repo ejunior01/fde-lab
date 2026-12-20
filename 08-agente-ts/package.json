@@ -1,0 +1,22 @@
+{
+  "name": "agente-ts",
+  "private": true,
+  "type": "module",
+  "description": "Agente da Loja Aurora em TypeScript, com Vercel AI SDK 7 e Mastra.",
+  "scripts": {
+    "testar": "tsx src/testar.ts && tsx src/testar-mastra.ts",
+    "conversar": "tsx src/conversar.ts",
+    "tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.0",
+    "@mastra/core": "^1.91.0",
+    "ai": "^7.1.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

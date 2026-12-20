@@ -16,6 +16,9 @@ Todos os exemplos estão no [repositório fde-lab](https://github.com/ejunior01/
 | [05-workflow-maf](https://github.com/ejunior01/fde-lab/tree/main/05-workflow-maf) | Equipe de agentes com handoff | .NET 10 | `dotnet run -- grafo` |
 | [06-whatsapp-checkpoints](https://github.com/ejunior01/fde-lab/tree/main/06-whatsapp-checkpoints) | Backend de WhatsApp com checkpoints | .NET 10 | `dotnet run -- 5511999990000` |
 | [07-mcp-servidor](https://github.com/ejunior01/fde-lab/tree/main/07-mcp-servidor) | Servidor MCP da loja, com cliente de teste | .NET 10 | `dotnet run -- testar` |
+| [08-agente-ts](https://github.com/ejunior01/fde-lab/tree/main/08-agente-ts) | O agente em TypeScript com Vercel AI SDK 7 e Mastra | Node.js 22 | `npm install && npm run testar` |
+| [09-observabilidade](https://github.com/ejunior01/fde-lab/tree/main/09-observabilidade) | Traces OpenTelemetry `gen_ai` de um agente MAF | .NET 10 | `dotnet run` |
+| [specs/001-orcamento-de-tokens](https://github.com/ejunior01/fde-lab/tree/main/specs/001-orcamento-de-tokens) | Spec de uma funcionalidade do 03 (módulo 07) | .NET 8 | `cd 03-agente-dotnet && dotnet run -- testar-orcamento` |
 
 > **Chave de API**
 >

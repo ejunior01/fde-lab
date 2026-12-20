@@ -69,8 +69,18 @@
 - titulo: "Módulo 08 · Construção de agentes"
   url: /modulo-08/
   paginas:
+    - titulo: Agent loop, provedores e streaming
+      url: /modulo-08/agent-loop-provedores-e-streaming/
     - titulo: Microsoft Agent Framework passo a passo
       url: /modulo-08/microsoft-agent-framework/
+    - titulo: Vercel AI SDK e Mastra
+      url: /modulo-08/vercel-ai-sdk-e-mastra/
+    - titulo: Multiagente, workflows e intervenção humana
+      url: /modulo-08/multiagente-workflows-e-intervencao-humana/
+    - titulo: Observabilidade
+      url: /modulo-08/observabilidade/
+    - titulo: Evals e deploy
+      url: /modulo-08/evals-e-deploy/
 
 - titulo: Laboratório (código)
   url: /laboratorio/
