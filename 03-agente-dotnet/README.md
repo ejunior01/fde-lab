@@ -1,0 +1,52 @@
+# 03 · Agente de atendimento em .NET
+
+Agente da fictícia Loja Aurora, com tool use, RAG e evals. HTTP puro, sem NuGet, para o funcionamento ficar visível.
+
+## Rodar
+
+Sem chave de API:
+
+```bash
+dotnet run -- busca "quanto tempo para devolver"
+dotnet run -- eval-busca
+```
+
+Com chave de API:
+
+```bash
+export ANTHROPIC_API_KEY="sua-chave"        # PowerShell: $env:ANTHROPIC_API_KEY="sua-chave"
+dotnet run                                  # conversa
+dotnet run -- eval                          # roda os 30 casos (consome tokens)
+```
+
+O modelo padrão é `claude-haiku-5-5`. Para trocar, defina `CLAUDE_MODEL`. Nunca faça commit da chave.
+
+## Como funciona
+
+```
+pergunta -> modelo -> pediu ferramenta? -- não --> resposta
+              ^              |
+              |             sim
+              +-- resultado -+   (máximo de 8 voltas)
+```
+
+| Arquivo | Papel |
+|---|---|
+| `Agente.cs` | O loop. Comece por aqui. |
+| `Ferramentas.cs` | O que o agente pode fazer, com validação e autorização |
+| `BuscaBm25.cs` | RAG: corta os documentos em seções e busca por palavras |
+| `ClaudeClient.cs` | Chamada HTTP com retry |
+| `Avaliacao.cs` e `evals/casos.json` | Medição de qualidade |
+
+## Decisões que importam em um cliente real
+
+- **Autorização no código, não no prompt.** O cliente logado vem da sessão. O pedido 2001 é de outra pessoa, e nenhum prompt consegue mostrá-lo.
+- **Ação com efeito colateral pede confirmação** (`abrir_chamado`).
+- **Erro de ferramenta volta para o modelo** com `is_error`, e ele se corrige.
+- **Dois níveis de eval.** Se a resposta saiu errada, `eval-busca` diz se a culpa é da busca ou do modelo.
+
+## Próximos passos
+
+1. Trocar o array de pedidos por um banco de verdade.
+2. Somar embeddings à busca, para achar sinônimos.
+3. Colocar atrás de um webhook do WhatsApp.
