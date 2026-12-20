@@ -32,6 +32,16 @@
     - titulo: Citações, avaliação e falhas
       url: /modulo-09/citacoes-avaliacao-e-falhas/
 
+- titulo: "Módulo 06 · MCP"
+  url: /modulo-06/
+  paginas:
+    - titulo: Fundamentos do MCP
+      url: /modulo-06/fundamentos-do-mcp/
+    - titulo: Construindo um servidor em C#
+      url: /modulo-06/servidor-mcp-em-csharp/
+    - titulo: Permissões, autenticação e segurança
+      url: /modulo-06/seguranca-no-mcp/
+
 - titulo: "Módulo 08 · Construção de agentes"
   url: /modulo-08/
   paginas:

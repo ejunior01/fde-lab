@@ -15,10 +15,11 @@ Todos os exemplos estão no [repositório fde-lab](https://github.com/ejunior01/
 | [04-agente-maf](https://github.com/ejunior01/fde-lab/tree/main/04-agente-maf) | O mesmo agente com o Microsoft Agent Framework | .NET 10 | `dotnet run` |
 | [05-workflow-maf](https://github.com/ejunior01/fde-lab/tree/main/05-workflow-maf) | Equipe de agentes com handoff | .NET 10 | `dotnet run -- grafo` |
 | [06-whatsapp-checkpoints](https://github.com/ejunior01/fde-lab/tree/main/06-whatsapp-checkpoints) | Backend de WhatsApp com checkpoints | .NET 10 | `dotnet run -- 5511999990000` |
+| [07-mcp-servidor](https://github.com/ejunior01/fde-lab/tree/main/07-mcp-servidor) | Servidor MCP da loja, com cliente de teste | .NET 10 | `dotnet run -- testar` |
 
 > **Chave de API**
 >
-> Os exemplos 03 a 06 chamam o Claude e precisam da variável `ANTHROPIC_API_KEY`. Os comandos `eval-busca` (03) e `grafo` (05) funcionam sem ela. Nunca faça commit da chave.
+> Os exemplos 03 a 06 (e o modo `agente` do 07) chamam o Claude e precisam da variável `ANTHROPIC_API_KEY`. Os comandos `eval-busca` (03), `grafo` (05) e `testar` (07) funcionam sem ela. Nunca faça commit da chave.
 {: .important }
 
 ## Como os exemplos se relacionam
@@ -28,5 +29,6 @@ Todos os exemplos estão no [repositório fde-lab](https://github.com/ejunior01/
 - **04** troca o código manual pelo framework, com os mesmos evals, para comparar.
 - **05** divide o trabalho entre agentes.
 - **06** faz a conversa sobreviver entre processos, como num webhook.
+- **07** expõe as ferramentas como servidor MCP, para qualquer host usar.
 
 Os exemplos 04, 05 e 06 reaproveitam arquivos do 03, então mantenha as pastas juntas.
