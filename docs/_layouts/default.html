@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/syntax.css' | relative_url }}">
+</head>
+<body>
+{%- comment -%} Lista plana da navegação, para breadcrumb e Anterior/Próxima. {%- endcomment -%}
+{%- assign urls = "" -%}
+{%- assign titulos = "" -%}
+{%- for item in site.data.nav -%}
+  {%- assign urls = urls | append: item.url | append: "|" -%}
+  {%- assign titulos = titulos | append: item.titulo | append: "|" -%}
+  {%- for sub in item.paginas -%}
+    {%- assign urls = urls | append: sub.url | append: "|" -%}
+    {%- assign titulos = titulos | append: sub.titulo | append: "|" -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign urls = urls | split: "|" -%}
+{%- assign titulos = titulos | split: "|" -%}
+{%- assign atual = -1 -%}
+{%- for u in urls -%}{%- if u == page.url -%}{%- assign atual = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+
+<header class="topo">
+  <button class="botao-menu" type="button" aria-controls="navegacao" aria-expanded="false">☰ <span>Sumário</span></button>
+  <a class="marca" href="{{ '/' | relative_url }}"><span class="marca-logo" aria-hidden="true">◆</span> {{ site.title }} <span class="marca-sub">Trilha de IA</span></a>
+  <a class="topo-link" href="{{ site.repositorio }}">GitHub</a>
+</header>
+
+<div class="pagina">
+  <nav id="navegacao" class="navegacao" aria-label="Sumário">
+    <ul>
+    {%- for item in site.data.nav %}
+      {%- assign aberto = false -%}
+      {%- if page.url == item.url -%}{%- assign aberto = true -%}{%- endif -%}
+      {%- for sub in item.paginas -%}{%- if page.url == sub.url -%}{%- assign aberto = true -%}{%- endif -%}{%- endfor %}
+      <li class="{% if aberto %}aberto{% endif %}">
+        <a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.titulo }}</a>
+        {%- if item.paginas %}
+        <ul>
+          {%- for sub in item.paginas %}
+          <li><a href="{{ sub.url | relative_url }}" {% if page.url == sub.url %}aria-current="page"{% endif %}>{{ sub.titulo }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </li>
+    {%- endfor %}
+    </ul>
+  </nav>
+
+  <main class="conteudo" id="conteudo">
+    {%- if page.url != "/" %}
+    <ol class="breadcrumb">
+      <li><a href="{{ '/' | relative_url }}">Início</a></li>
+      {%- if page.modulo %}<li><a href="{{ page.modulo_url | relative_url }}">{{ page.modulo }}</a></li>{% endif %}
+      <li aria-current="page">{{ page.title }}</li>
+    </ol>
+    {%- endif %}
+
+    <article>
+      {%- if page.title and page.url != "/" %}
+      <h1>{{ page.title }}</h1>
+      <p class="metadados">
+        {%- if page.unidade %}<span>{{ page.unidade }}</span>{% endif %}
+        <span>Leitura: {{ content | number_of_words | divided_by: 200 | plus: 1 }} min</span>
+        {%- if page.atualizado %}<span>Atualizado em {{ page.atualizado | date: "%d/%m/%Y" }}</span>{% endif %}
+      </p>
+      {%- endif %}
+      {{ content }}
+    </article>
+
+    {%- if atual > 0 and page.url != "/" %}
+    {%- assign ant = atual | minus: 1 -%}
+    {%- assign prox = atual | plus: 1 -%}
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas">
+      <a class="anterior" href="{{ urls[ant] | relative_url }}"><small>Anterior</small>{{ titulos[ant] }}</a>
+      {%- if urls[prox] %}
+      <a class="proxima" href="{{ urls[prox] | relative_url }}"><small>Próxima</small>{{ titulos[prox] }}</a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+
+    <footer class="rodape">
+      Material de estudo pessoal. Conteúdo escrito com base nas fontes citadas em cada página.
+      <a href="{{ site.repositorio }}/tree/main/docs/{{ page.path }}">Ver o fonte desta página</a>
+    </footer>
+  </main>
+
+  <aside class="neste-artigo" aria-label="Neste artigo">
+    <p class="neste-artigo-titulo">Neste artigo</p>
+    <ol id="indice"></ol>
+  </aside>
+</div>
+
+<script src="{{ '/assets/site.js' | relative_url }}"></script>
+</body>
+</html>

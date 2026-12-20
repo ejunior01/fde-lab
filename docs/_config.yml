@@ -1,0 +1,26 @@
+title: fde-lab
+description: Trilha de estudo para Forward Deployed Engineer — LLMs, agentes e context engineering
+lang: pt-BR
+baseurl: /fde-lab
+url: https://ejunior01.github.io
+repositorio: https://github.com/ejunior01/fde-lab
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  syntax_highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+permalink: pretty

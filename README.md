@@ -2,6 +2,8 @@
 
 Exemplos de estudo para FDE (Forward Deployed Engineer): de como uma LLM funciona por dentro até um agente com dados de cliente.
 
+**Material de estudo:** [ejunior01.github.io/fde-lab](https://ejunior01.github.io/fde-lab/), com as explicações de cada módulo (fonte em [`docs/`](docs)).
+
 | Pasta | O que é | Rodar |
 |---|---|---|
 | [01-mini-llm-csharp](01-mini-llm-csharp) | Mini-GPT do zero em C#, sem bibliotecas | `dotnet run -c Release` |

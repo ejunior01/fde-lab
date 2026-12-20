@@ -1,0 +1,22 @@
+# Ordem da navegação lateral e dos botões "Anterior" e "Próxima".
+- titulo: Início
+  url: /
+
+- titulo: "Módulo 01 · LLMs"
+  url: /modulo-01/
+  paginas:
+    - titulo: Como funciona uma LLM
+      url: /modulo-01/como-funciona-uma-llm/
+    - titulo: Janela de contexto, preço e cache
+      url: /modulo-01/janela-de-contexto-preco-e-cache/
+    - titulo: Tipos de LLMs, principais modelos e modelos locais
+      url: /modulo-01/tipos-de-llms-e-modelos-locais/
+
+- titulo: "Módulo 08 · Construção de agentes"
+  url: /modulo-08/
+  paginas:
+    - titulo: Microsoft Agent Framework passo a passo
+      url: /modulo-08/microsoft-agent-framework/
+
+- titulo: Laboratório (código)
+  url: /laboratorio/
