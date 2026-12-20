@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Repositório de estudo para Forward Deployed Engineer: exemplos de código numerados (`01-` a `07-`) e um site de estudo em `docs/` (Jekyll, GitHub Pages).
+Repositório de estudo para Forward Deployed Engineer: exemplos de código numerados (`01-` a `10-`), specs em `specs/` e um site de estudo em `docs/` (Jekyll, GitHub Pages).
 
 ## Comandos
 
