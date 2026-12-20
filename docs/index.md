@@ -24,6 +24,8 @@ Material de estudo sobre como LLMs funcionam por dentro e como construir sistema
   <a class="cartao" href="{{ '/modulo-05/anatomia-de-uma-skill/' | relative_url }}"><strong>Rules e Skills</strong><span>AGENTS.md, CLAUDE.md, regras por caminho e Agent Skills com progressive disclosure.</span></a>
   <a class="cartao" href="{{ '/modulo-07/sdd-na-pratica/' | relative_url }}"><strong>Spec-Driven Development</strong><span>Requisitos em EARS, design e tarefas, aplicados ao orçamento de tokens do agente.</span></a>
   <a class="cartao" href="{{ '/modulo-10/' | relative_url }}"><strong>Second Brain</strong><span>Base de conhecimento em Markdown, compartilhada por agentes via MCP, com curadoria.</span></a>
+  <a class="cartao" href="{{ '/modulo-02/comparacao-e-escolha/' | relative_url }}"><strong>Harnesses</strong><span>Claude Code, Codex, OpenCode, Copilot, Kiro e Antigravity, lado a lado.</span></a>
+  <a class="cartao" href="{{ '/modulo-11/automacoes-seguranca-e-deploy/' | relative_url }}"><strong>OpenClaw e Hermes</strong><span>Agentes pessoais autônomos: gateways, memória, skills que aprendem e o que deu errado em 2026.</span></a>
   <a class="cartao" href="{{ '/modulo-08/microsoft-agent-framework/' | relative_url }}"><strong>Microsoft Agent Framework</strong><span>Agentes, ferramentas, aprovação, workflows e checkpoints, com os problemas reais encontrados.</span></a>
 </div>
 
@@ -40,8 +42,10 @@ A trilha segue a ementa da formação de IA da branas.io, na ordem que faz mais 
 | 5 | [04 · Rules]({{ '/modulo-04/' | relative_url }}) e [05 · Skills]({{ '/modulo-05/' | relative_url }}) | <span class="selo ok">2 + 2 unidades</span> |
 | 6 | [07 · Spec-Driven Development]({{ '/modulo-07/' | relative_url }}) | <span class="selo ok">2 unidades e 1 spec</span> |
 | 7 | [08 · Construção de agentes]({{ '/modulo-08/' | relative_url }}) | <span class="selo ok">6 unidades</span> e 8 exemplos |
-| 8 | [10 · Second Brain]({{ '/modulo-10/' | relative_url }}) | <span class="selo ok">2 unidades e 1 exemplo</span> |
-| 9 | 02 · Harness, 11 · OpenClaw, 12 · Hermes | Em breve |
+| 8 | [02 · Harness]({{ '/modulo-02/' | relative_url }}) | <span class="selo ok">2 unidades</span> |
+| 9 | [10 · Second Brain]({{ '/modulo-10/' | relative_url }}) | <span class="selo ok">2 unidades e 1 exemplo</span> |
+| 10 | [11 · OpenClaw]({{ '/modulo-11/' | relative_url }}) | <span class="selo ok">2 unidades</span> |
+| 11 | [12 · Hermes]({{ '/modulo-12/' | relative_url }}) | <span class="selo ok">2 unidades</span> |
 
 > **Por que nessa ordem**
 >

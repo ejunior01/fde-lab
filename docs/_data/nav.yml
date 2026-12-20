@@ -82,6 +82,14 @@
     - titulo: Evals e deploy
       url: /modulo-08/evals-e-deploy/
 
+- titulo: "Módulo 02 · Harness"
+  url: /modulo-02/
+  paginas:
+    - titulo: Os seis harnesses
+      url: /modulo-02/os-seis-harnesses/
+    - titulo: Comparação e escolha
+      url: /modulo-02/comparacao-e-escolha/
+
 - titulo: "Módulo 10 · Second Brain"
   url: /modulo-10/
   paginas:
@@ -89,6 +97,22 @@
       url: /modulo-10/captura-curadoria-e-busca/
     - titulo: Memória compartilhada e ciclo de vida
       url: /modulo-10/memoria-compartilhada-e-ciclo-de-vida/
+
+- titulo: "Módulo 11 · OpenClaw"
+  url: /modulo-11/
+  paginas:
+    - titulo: Arquitetura, canais e sessões
+      url: /modulo-11/arquitetura-canais-e-sessoes/
+    - titulo: Automações, segurança e deploy
+      url: /modulo-11/automacoes-seguranca-e-deploy/
+
+- titulo: "Módulo 12 · Hermes"
+  url: /modulo-12/
+  paginas:
+    - titulo: Modelos, learning loop e memória
+      url: /modulo-12/modelos-learning-loop-e-memoria/
+    - titulo: Gateways, automações e segurança
+      url: /modulo-12/gateways-automacoes-e-seguranca/
 
 - titulo: Laboratório (código)
   url: /laboratorio/
