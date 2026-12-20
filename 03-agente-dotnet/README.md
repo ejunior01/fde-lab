@@ -9,6 +9,7 @@ Sem chave de API:
 ```bash
 dotnet run -- busca "quanto tempo para devolver"
 dotnet run -- eval-busca
+dotnet run -- testar-orcamento               # orçamento de tokens contra uma API falsa
 ```
 
 Com chave de API:
@@ -20,6 +21,12 @@ dotnet run -- eval                          # roda os 30 casos (consome tokens)
 ```
 
 O modelo padrão é `claude-haiku-5-5`. Para trocar, defina `CLAUDE_MODEL`. Nunca faça commit da chave.
+
+### Orçamento de tokens por conversa
+
+`LOJA_ORCAMENTO_TOKENS=50000` limita a conversa a 50 mil tokens (entrada, cache e saída somados). Ao atingir o teto, o agente não chama mais a API e passa o cliente para um atendente humano. A checagem acontece antes de cada chamada, então o total pode passar do teto em até uma chamada. Sem a variável (ou com um valor inválido), não há limite.
+
+Essa funcionalidade foi feita com spec-driven development: veja [`specs/001-orcamento-de-tokens`](../specs/001-orcamento-de-tokens/).
 
 ## Como funciona
 
@@ -35,7 +42,8 @@ pergunta -> modelo -> pediu ferramenta? -- não --> resposta
 | `Agente.cs` | O loop. Comece por aqui. |
 | `Ferramentas.cs` | O que o agente pode fazer, com validação e autorização |
 | `BuscaBm25.cs` | RAG: corta os documentos em seções e busca por palavras |
-| `ClaudeClient.cs` | Chamada HTTP com retry |
+| `ClaudeClient.cs` | Chamada HTTP com retry e contagem de uso |
+| `TestesOrcamento.cs` | Critérios de aceite do orçamento, com uma API falsa |
 | `Avaliacao.cs` e `evals/casos.json` | Medição de qualidade |
 
 ## Decisões que importam em um cliente real

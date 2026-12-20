@@ -3,16 +3,29 @@ using System.Text.Json.Nodes;
 
 namespace AgenteLoja;
 
+/// <summary>Tokens de uma chamada (ou de uma soma de chamadas), como a API devolve em <c>usage</c>.</summary>
+public record Uso(long Entrada, long GravacaoCache, long LeituraCache, long Saida)
+{
+    public static readonly Uso Zero = new(0, 0, 0, 0);
+    public long TotalEntrada => Entrada + GravacaoCache + LeituraCache;
+    public long Total => TotalEntrada + Saida;
+    public static Uso operator +(Uso a, Uso b) =>
+        new(a.Entrada + b.Entrada, a.GravacaoCache + b.GravacaoCache, a.LeituraCache + b.LeituraCache, a.Saida + b.Saida);
+}
+
 /// <summary>HTTP puro para a Messages API, para você ver exatamente o que trafega.</summary>
-public class ClaudeClient(string chave, string modelo, string urlBase)
+/// <param name="handler">Opcional. Os testes passam uma API falsa aqui, sem rede e sem chave.</param>
+public class ClaudeClient(string chave, string modelo, string urlBase, HttpMessageHandler? handler = null)
 {
     const int MaxTentativas = 4;
-    readonly HttpClient _http = new() { Timeout = TimeSpan.FromMinutes(2) };
+    readonly HttpClient _http = new(handler ?? new HttpClientHandler()) { Timeout = TimeSpan.FromMinutes(2) };
 
-    public long TokensEntrada { get; private set; }
-    public long TokensSaida { get; private set; }
+    public Uso UsoTotal { get; private set; } = Uso.Zero;
+    // Com cache, input_tokens é só a parte sem cache: a entrada real soma os três campos.
+    public long TokensEntrada => UsoTotal.TotalEntrada;
+    public long TokensSaida => UsoTotal.Saida;
 
-    public async Task<JsonObject> EnviarAsync(string sistema, JsonArray mensagens, JsonArray ferramentas)
+    public async Task<(JsonObject Json, Uso Uso)> EnviarAsync(string sistema, JsonArray mensagens, JsonArray ferramentas)
     {
         // A API é stateless: o histórico inteiro vai em toda chamada.
         string corpo = new JsonObject
@@ -37,9 +50,14 @@ public class ClaudeClient(string chave, string modelo, string urlBase)
             if (resp.IsSuccessStatusCode)
             {
                 var json = JsonNode.Parse(texto)!.AsObject();
-                TokensEntrada += (long?)json["usage"]?["input_tokens"] ?? 0;
-                TokensSaida += (long?)json["usage"]?["output_tokens"] ?? 0;
-                return json;
+                var u = json["usage"];
+                var uso = new Uso(
+                    (long?)u?["input_tokens"] ?? 0,
+                    (long?)u?["cache_creation_input_tokens"] ?? 0,
+                    (long?)u?["cache_read_input_tokens"] ?? 0,
+                    (long?)u?["output_tokens"] ?? 0);
+                UsoTotal += uso;
+                return (json, uso);
             }
 
             // 429 (limite) e 5xx (sobrecarga) são temporários. Outro 4xx é erro nosso: repetir não resolve.

@@ -3,9 +3,18 @@ using System.Text.Json.Nodes;
 namespace AgenteLoja;
 
 /// <summary>Um agente é isto: chamar o modelo em loop, executando as ferramentas que ele pedir.</summary>
-public class Agente(ClaudeClient cliente, Ferramentas ferramentas, Action<string>? log = null)
+/// <param name="orcamento">Teto de tokens da conversa. <c>null</c> = sem limite.</param>
+public class Agente(ClaudeClient cliente, Ferramentas ferramentas, Action<string>? log = null, long? orcamento = null)
 {
     const int MaxVoltas = 8; // trava contra loop infinito (e conta infinita)
+
+    public const string MensagemOrcamento =
+        "Esta conversa atingiu o limite do atendimento automático. Vou passar você para um atendente humano.";
+
+    readonly List<Uso> _usoPorChamada = [];
+    public IReadOnlyList<Uso> UsoPorChamada => _usoPorChamada;
+    public Uso UsoDaConversa { get; private set; } = Uso.Zero;
+    bool OrcamentoAtingido => orcamento is { } limite && UsoDaConversa.Total >= limite;
 
     const string Sistema = """
         Você é o atendente virtual da Loja Aurora. Responda em português, de forma curta e cordial.
@@ -43,7 +52,17 @@ public class Agente(ClaudeClient cliente, Ferramentas ferramentas, Action<string
 
         for (int volta = 0; volta < MaxVoltas; volta++)
         {
-            var resposta = await cliente.EnviarAsync(Sistema, _mensagens, Ferramentas.Definicoes);
+            // Checa antes de cada chamada, inclusive no meio de um loop de ferramentas.
+            if (OrcamentoAtingido)
+            {
+                log?.Invoke($"[orçamento] {UsoDaConversa.Total} de {orcamento} tokens");
+                _mensagens.Add(new JsonObject { ["role"] = "assistant", ["content"] = MensagemOrcamento });
+                return new(MensagemOrcamento, usadas);
+            }
+
+            var (resposta, uso) = await cliente.EnviarAsync(Sistema, _mensagens, Ferramentas.Definicoes);
+            _usoPorChamada.Add(uso);
+            UsoDaConversa += uso;
             var blocos = resposta["content"]!.AsArray();
             string texto = string.Concat(blocos.Where(b => (string?)b!["type"] == "text").Select(b => (string?)b!["text"]));
             string? motivo = (string?)resposta["stop_reason"];

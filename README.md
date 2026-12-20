@@ -15,3 +15,7 @@ Exemplos de estudo para FDE (Forward Deployed Engineer): de como uma LLM funcion
 | [07-mcp-servidor](07-mcp-servidor) | Servidor MCP da loja, com cliente de teste | `dotnet run -- testar` |
 
 Rode cada comando dentro da pasta do exemplo. Requisitos: .NET 8 ou mais novo (do 04 em diante, .NET 10) e Python 3.10 ou mais novo.
+
+## Specs
+
+`specs/` guarda especificações (requisitos em EARS, design e tarefas) de funcionalidades feitas com spec-driven development. A primeira é [`001-orcamento-de-tokens`](specs/001-orcamento-de-tokens/), implementada no exemplo 03.

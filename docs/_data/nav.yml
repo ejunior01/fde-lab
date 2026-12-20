@@ -58,6 +58,14 @@
     - titulo: Criando, testando e distribuindo
       url: /modulo-05/criando-testando-e-distribuindo-skills/
 
+- titulo: "Módulo 07 · Spec-Driven Development"
+  url: /modulo-07/
+  paginas:
+    - titulo: "Fundamentos: specs, EARS e ferramentas"
+      url: /modulo-07/fundamentos-de-sdd/
+    - titulo: SDD na prática
+      url: /modulo-07/sdd-na-pratica/
+
 - titulo: "Módulo 08 · Construção de agentes"
   url: /modulo-08/
   paginas:

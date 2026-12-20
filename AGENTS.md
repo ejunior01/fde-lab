@@ -7,6 +7,7 @@ Repositório de estudo para Forward Deployed Engineer: exemplos de código numer
 - Build de um exemplo .NET: `cd <pasta> && dotnet build`
 - Testes que rodam sem chave de API:
   - `cd 03-agente-dotnet && dotnet run -- eval-busca` (deve dar 20/20)
+  - `cd 03-agente-dotnet && dotnet run -- testar-orcamento` (deve terminar com "Orçamento: tudo certo.")
   - `cd 05-workflow-maf && dotnet run -- grafo`
   - `cd 07-mcp-servidor && dotnet run -- testar` (deve terminar com "Tudo certo.")
 - Site: `cd docs && jekyll build --baseurl /fde-lab -d /tmp/site/fde-lab`
@@ -17,6 +18,7 @@ Repositório de estudo para Forward Deployed Engineer: exemplos de código numer
 - `03`: agente em HTTP puro. `BuscaBm25.cs`, `Avaliacao.cs`, `dados/` e `evals/` são **compartilhados** pelos exemplos 04 a 07 via `<Compile Include>` e `<None Include>` nos `.csproj`. Mudou algo ali, recompile 03 a 07.
 - `04` a `06`: Microsoft Agent Framework (.NET 10, pacotes `Microsoft.Agents.AI*` 1.29.0).
 - `07`: servidor MCP (`ModelContextProtocol` 2.5.0, protocolo 2026-07-28).
+- `specs/`: especificações (requisitos, design e tarefas) de funcionalidades feitas com spec-driven development.
 - `docs/`: uma pasta por módulo da trilha (`modulo-NN/`), navegação em `docs/_data/nav.yml`.
 
 ## Convenções
