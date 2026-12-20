@@ -42,6 +42,22 @@
     - titulo: Permissões, autenticação e segurança
       url: /modulo-06/seguranca-no-mcp/
 
+- titulo: "Módulo 04 · Rules"
+  url: /modulo-04/
+  paginas:
+    - titulo: Arquivos de instrução e hierarquia
+      url: /modulo-04/arquivos-de-instrucao/
+    - titulo: Escrevendo e mantendo regras
+      url: /modulo-04/escrevendo-e-mantendo-regras/
+
+- titulo: "Módulo 05 · Skills"
+  url: /modulo-05/
+  paginas:
+    - titulo: Anatomia e progressive disclosure
+      url: /modulo-05/anatomia-de-uma-skill/
+    - titulo: Criando, testando e distribuindo
+      url: /modulo-05/criando-testando-e-distribuindo-skills/
+
 - titulo: "Módulo 08 · Construção de agentes"
   url: /modulo-08/
   paginas:

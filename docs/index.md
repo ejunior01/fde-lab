@@ -21,6 +21,7 @@ Material de estudo sobre como LLMs funcionam por dentro e como construir sistema
   <a class="cartao" href="{{ '/modulo-03/anatomia-e-selecao-de-contexto/' | relative_url }}"><strong>Context Engineering</strong><span>Selecionar, lembrar, resumir e dividir o contexto de agentes, com orçamento de tokens.</span></a>
   <a class="cartao" href="{{ '/modulo-09/busca-hibrida-e-reranking/' | relative_url }}"><strong>RAG com busca híbrida</strong><span>pgvector, BM25, RRF, reranking, Contextual Retrieval e citações.</span></a>
   <a class="cartao" href="{{ '/modulo-06/servidor-mcp-em-csharp/' | relative_url }}"><strong>Servidor MCP em C#</strong><span>Protocolo 2026-07-28, ferramentas, recursos, prompts e segurança.</span></a>
+  <a class="cartao" href="{{ '/modulo-05/anatomia-de-uma-skill/' | relative_url }}"><strong>Rules e Skills</strong><span>AGENTS.md, CLAUDE.md, regras por caminho e Agent Skills com progressive disclosure.</span></a>
   <a class="cartao" href="{{ '/modulo-08/microsoft-agent-framework/' | relative_url }}"><strong>Microsoft Agent Framework</strong><span>Agentes, ferramentas, aprovação, workflows e checkpoints, com os problemas reais encontrados.</span></a>
 </div>
 
@@ -34,7 +35,7 @@ A trilha segue a ementa da formação de IA da branas.io, na ordem que faz mais 
 | 2 | [03 · Context Engineering]({{ '/modulo-03/' | relative_url }}) | <span class="selo ok">3 unidades</span> |
 | 3 | [09 · RAG]({{ '/modulo-09/' | relative_url }}) | <span class="selo ok">3 unidades</span> |
 | 4 | [06 · MCP]({{ '/modulo-06/' | relative_url }}) | <span class="selo ok">3 unidades</span> e 1 exemplo |
-| 5 | 04 · Rules e 05 · Skills | Em breve |
+| 5 | [04 · Rules]({{ '/modulo-04/' | relative_url }}) e [05 · Skills]({{ '/modulo-05/' | relative_url }}) | <span class="selo ok">2 + 2 unidades</span> |
 | 6 | 07 · Spec-Driven Development | Em breve |
 | 7 | [08 · Construção de agentes]({{ '/modulo-08/' | relative_url }}) | <span class="selo ok">1 unidade</span> e 6 exemplos |
 | 8 | 02 · Harness, 10 · Second Brain, 11 · OpenClaw, 12 · Hermes | Em breve |
