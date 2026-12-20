@@ -27,6 +27,7 @@ public static class Equipe
         {
             var agente = cliente.AsAIAgent(new ChatClientAgentOptions
             {
+                Id = nome,     // id fixo: o checkpoint salvo hoje precisa casar com o workflow montado amanhã
                 Name = nome,
                 Description = descricao, // é por esta descrição que a triagem decide para quem passar
                 ChatOptions = new ChatOptions

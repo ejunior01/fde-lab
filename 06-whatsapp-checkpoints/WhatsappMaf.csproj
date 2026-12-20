@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AgenteLoja</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI" Version="1.29.0" />
+    <PackageReference Include="Microsoft.Agents.AI.Anthropic" Version="1.29.0" />
+    <PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.29.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- A equipe do 05, com a busca do 03 e as ferramentas do 04. -->
+    <Compile Include="../03-agente-dotnet/BuscaBm25.cs;../04-agente-maf/Ferramentas.cs;../05-workflow-maf/Equipe.cs" LinkBase="Compartilhado" />
+    <None Include="../03-agente-dotnet/dados/**" LinkBase="dados" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

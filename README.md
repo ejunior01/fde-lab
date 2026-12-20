@@ -9,5 +9,6 @@ Exemplos de estudo para FDE (Forward Deployed Engineer): de como uma LLM funcion
 | [03-agente-dotnet](03-agente-dotnet) | Agente com tool use, RAG e evals | `dotnet run -- eval-busca` |
 | [04-agente-maf](04-agente-maf) | O mesmo agente com Microsoft Agent Framework | `dotnet run` |
 | [05-workflow-maf](05-workflow-maf) | Equipe de agentes com handoff (MAF Workflows) | `dotnet run -- grafo` |
+| [06-whatsapp-checkpoints](06-whatsapp-checkpoints) | A equipe como backend de WhatsApp, com checkpoints | `dotnet run -- 5511999990000` |
 
-Rode cada comando dentro da pasta do exemplo. Requisitos: .NET 8 ou mais novo (o 04 e o 05 pedem .NET 10) e Python 3.10 ou mais novo.
+Rode cada comando dentro da pasta do exemplo. Requisitos: .NET 8 ou mais novo (do 04 em diante, .NET 10) e Python 3.10 ou mais novo.
