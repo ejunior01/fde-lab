@@ -23,6 +23,7 @@ Material de estudo sobre como LLMs funcionam por dentro e como construir sistema
   <a class="cartao" href="{{ '/modulo-06/servidor-mcp-em-csharp/' | relative_url }}"><strong>Servidor MCP em C#</strong><span>Protocolo 2026-07-28, ferramentas, recursos, prompts e segurança.</span></a>
   <a class="cartao" href="{{ '/modulo-05/anatomia-de-uma-skill/' | relative_url }}"><strong>Rules e Skills</strong><span>AGENTS.md, CLAUDE.md, regras por caminho e Agent Skills com progressive disclosure.</span></a>
   <a class="cartao" href="{{ '/modulo-07/sdd-na-pratica/' | relative_url }}"><strong>Spec-Driven Development</strong><span>Requisitos em EARS, design e tarefas, aplicados ao orçamento de tokens do agente.</span></a>
+  <a class="cartao" href="{{ '/modulo-10/' | relative_url }}"><strong>Second Brain</strong><span>Base de conhecimento em Markdown, compartilhada por agentes via MCP, com curadoria.</span></a>
   <a class="cartao" href="{{ '/modulo-08/microsoft-agent-framework/' | relative_url }}"><strong>Microsoft Agent Framework</strong><span>Agentes, ferramentas, aprovação, workflows e checkpoints, com os problemas reais encontrados.</span></a>
 </div>
 
@@ -39,7 +40,8 @@ A trilha segue a ementa da formação de IA da branas.io, na ordem que faz mais 
 | 5 | [04 · Rules]({{ '/modulo-04/' | relative_url }}) e [05 · Skills]({{ '/modulo-05/' | relative_url }}) | <span class="selo ok">2 + 2 unidades</span> |
 | 6 | [07 · Spec-Driven Development]({{ '/modulo-07/' | relative_url }}) | <span class="selo ok">2 unidades e 1 spec</span> |
 | 7 | [08 · Construção de agentes]({{ '/modulo-08/' | relative_url }}) | <span class="selo ok">6 unidades</span> e 8 exemplos |
-| 8 | 02 · Harness, 10 · Second Brain, 11 · OpenClaw, 12 · Hermes | Em breve |
+| 8 | [10 · Second Brain]({{ '/modulo-10/' | relative_url }}) | <span class="selo ok">2 unidades e 1 exemplo</span> |
+| 9 | 02 · Harness, 11 · OpenClaw, 12 · Hermes | Em breve |
 
 > **Por que nessa ordem**
 >

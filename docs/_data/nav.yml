@@ -82,5 +82,13 @@
     - titulo: Evals e deploy
       url: /modulo-08/evals-e-deploy/
 
+- titulo: "Módulo 10 · Second Brain"
+  url: /modulo-10/
+  paginas:
+    - titulo: Captura, curadoria e busca
+      url: /modulo-10/captura-curadoria-e-busca/
+    - titulo: Memória compartilhada e ciclo de vida
+      url: /modulo-10/memoria-compartilhada-e-ciclo-de-vida/
+
 - titulo: Laboratório (código)
   url: /laboratorio/

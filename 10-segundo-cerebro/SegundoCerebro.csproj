@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SegundoCerebro</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="2.5.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- A mesma busca BM25 do exemplo 03. -->
+    <Compile Include="../03-agente-dotnet/BuscaBm25.cs" LinkBase="Compartilhado" />
+    <None Include="notas/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

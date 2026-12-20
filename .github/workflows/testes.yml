@@ -20,9 +20,9 @@ jobs:
           dotnet-version: |
             8.0.x
             10.0.x
-      - name: Compilar 01 e 03 a 07 e 09 (avisos viram erro)
+      - name: Compilar 01, 03 a 07, 09 e 10 (avisos viram erro)
         run: |
-          for d in 01-mini-llm-csharp 03-agente-dotnet 04-agente-maf 05-workflow-maf 06-whatsapp-checkpoints 07-mcp-servidor 09-observabilidade; do
+          for d in 01-mini-llm-csharp 03-agente-dotnet 04-agente-maf 05-workflow-maf 06-whatsapp-checkpoints 07-mcp-servidor 09-observabilidade 10-segundo-cerebro; do
             dotnet build "$d" -warnaserror -nologo -v q
           done
       - name: RAG (deve dar 20/20)
@@ -35,6 +35,8 @@ jobs:
         run: dotnet run --project 07-mcp-servidor --no-build -- testar
       - name: Observabilidade
         run: dotnet run --project 09-observabilidade --no-build
+      - name: Segundo cérebro
+        run: dotnet run --project 10-segundo-cerebro --no-build -- testar
 
   typescript:
     runs-on: ubuntu-latest
