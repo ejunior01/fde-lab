@@ -29,6 +29,8 @@ jobs:
         run: dotnet run --project 03-agente-dotnet --no-build -- eval-busca
       - name: Orçamento de tokens (spec 001)
         run: dotnet run --project 03-agente-dotnet --no-build -- testar-orcamento
+      - name: Limite de voltas (spec 002)
+        run: dotnet run --project 03-agente-dotnet --no-build -- testar-voltas
       - name: Grafo do workflow de handoff
         run: dotnet run --project 05-workflow-maf --no-build -- grafo
       - name: Servidor MCP

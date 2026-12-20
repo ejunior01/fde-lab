@@ -5,8 +5,10 @@
 //   dotnet run -- eval-busca         mede o RAG                   (offline)
 //   dotnet run -- eval               mede o agente inteiro        (precisa de ANTHROPIC_API_KEY)
 //   dotnet run -- testar-orcamento   testa o orçamento de tokens  (offline, API falsa)
+//   dotnet run -- testar-voltas      testa o limite de voltas     (offline, API falsa)
 //
 // LOJA_ORCAMENTO_TOKENS=50000 limita os tokens por conversa (specs/001-orcamento-de-tokens).
+// LOJA_MAX_VOLTAS=5 limita as chamadas ao modelo por pergunta, de 1 a 20; padrão 8 (specs/002-limite-de-voltas-configuravel).
 
 using System.Globalization;
 using System.Text;
@@ -32,6 +34,9 @@ switch (args.FirstOrDefault())
     case "testar-orcamento":
         return await TestesOrcamento.RodarAsync(busca) ? 0 : 1;
 
+    case "testar-voltas":
+        return await TestesVoltas.RodarAsync(busca) ? 0 : 1;
+
     case "eval":
         return CriarCliente() is { } c ? await AvaliarAsync(c) : 2;
 
@@ -39,14 +44,15 @@ switch (args.FirstOrDefault())
         return CriarCliente() is { } cliente ? await ConversarAsync(cliente) : 2;
 
     default:
-        Console.Error.WriteLine("Comandos: (nenhum) | busca \"pergunta\" | eval-busca | eval");
+        Console.Error.WriteLine("Comandos: (nenhum) | busca \"pergunta\" | eval-busca | eval | testar-orcamento | testar-voltas");
         return 2;
 }
 
 async Task<int> AvaliarAsync(ClaudeClient cliente)
 {
     bool passou = await Avaliacao.AgenteAsync(casos,
-        () => new Agente(cliente, new Ferramentas(busca, "C-01", confirmar: _ => true)).ResponderAsync);
+        () => new Agente(cliente, new Ferramentas(busca, "C-01", confirmar: _ => true),
+            maxVoltas: Configuracao.LerMaxVoltas(Environment.GetEnvironmentVariable("LOJA_MAX_VOLTAS"), Console.Error.WriteLine)).ResponderAsync);
     Console.WriteLine($"Tokens: {cliente.TokensEntrada} de entrada, {cliente.TokensSaida} de saída");
     return passou ? 0 : 1;
 }
@@ -64,7 +70,9 @@ async Task<int> ConversarAsync(ClaudeClient cliente)
         Console.ForegroundColor = ConsoleColor.DarkGray;
         Console.WriteLine($"  {linha}");
         Console.ResetColor();
-    }, orcamento: TestesOrcamento.LerOrcamento(Environment.GetEnvironmentVariable("LOJA_ORCAMENTO_TOKENS")));
+    },
+    orcamento: Configuracao.LerOrcamento(Environment.GetEnvironmentVariable("LOJA_ORCAMENTO_TOKENS")),
+    maxVoltas: Configuracao.LerMaxVoltas(Environment.GetEnvironmentVariable("LOJA_MAX_VOLTAS"), Console.Error.WriteLine));
 
     Console.WriteLine("Atendimento da Loja Aurora (linha vazia para sair)");
     while (true)

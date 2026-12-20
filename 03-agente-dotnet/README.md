@@ -10,6 +10,7 @@ Sem chave de API:
 dotnet run -- busca "quanto tempo para devolver"
 dotnet run -- eval-busca
 dotnet run -- testar-orcamento               # orçamento de tokens contra uma API falsa
+dotnet run -- testar-voltas                  # limite de voltas contra uma API falsa
 ```
 
 Com chave de API:
@@ -28,6 +29,10 @@ O modelo padrão é `claude-haiku-5-5`. Para trocar, defina `CLAUDE_MODEL`. Nunc
 
 Essa funcionalidade foi feita com spec-driven development: veja [`specs/001-orcamento-de-tokens`](../specs/001-orcamento-de-tokens/).
 
+### Limite de voltas por pergunta
+
+`LOJA_MAX_VOLTAS=5` limita as chamadas ao modelo por pergunta (de 1 a 20; o padrão é 8). Ao atingir o limite, o agente transfere para um atendente humano e registra no log as voltas e as ferramentas usadas. Valor inválido usa o padrão e avisa no stderr. Com ferramentas, o mínimo útil é 2: uma chamada para pedir a ferramenta e outra para responder. Veja [`specs/002-limite-de-voltas-configuravel`](../specs/002-limite-de-voltas-configuravel/).
+
 ## Como funciona
 
 ```
@@ -43,7 +48,9 @@ pergunta -> modelo -> pediu ferramenta? -- não --> resposta
 | `Ferramentas.cs` | O que o agente pode fazer, com validação e autorização |
 | `BuscaBm25.cs` | RAG: corta os documentos em seções e busca por palavras |
 | `ClaudeClient.cs` | Chamada HTTP com retry e contagem de uso |
-| `TestesOrcamento.cs` | Critérios de aceite do orçamento, com uma API falsa |
+| `Configuracao.cs` | Leitura de `LOJA_ORCAMENTO_TOKENS` e `LOJA_MAX_VOLTAS` |
+| `ApiFalsa.cs` | API falsa e respostas prontas para os testes |
+| `TestesOrcamento.cs` e `TestesVoltas.cs` | Critérios de aceite das specs 001 e 002 |
 | `Avaliacao.cs` e `evals/casos.json` | Medição de qualidade |
 
 ## Decisões que importam em um cliente real

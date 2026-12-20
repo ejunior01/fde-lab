@@ -3,10 +3,11 @@ using System.Text.Json.Nodes;
 namespace AgenteLoja;
 
 /// <summary>Um agente é isto: chamar o modelo em loop, executando as ferramentas que ele pedir.</summary>
-/// <param name="orcamento">Teto de tokens da conversa. <c>null</c> = sem limite.</param>
-public class Agente(ClaudeClient cliente, Ferramentas ferramentas, Action<string>? log = null, long? orcamento = null)
+/// <param name="orcamento">Teto de tokens da conversa. <c>null</c> = sem limite (spec 001).</param>
+/// <param name="maxVoltas">Chamadas ao modelo por pergunta: a trava contra loop infinito e conta infinita (spec 002).</param>
+public class Agente(ClaudeClient cliente, Ferramentas ferramentas, Action<string>? log = null, long? orcamento = null,
+                    int maxVoltas = Configuracao.VoltasPadrao)
 {
-    const int MaxVoltas = 8; // trava contra loop infinito (e conta infinita)
 
     public const string MensagemOrcamento =
         "Esta conversa atingiu o limite do atendimento automático. Vou passar você para um atendente humano.";
@@ -50,7 +51,7 @@ public class Agente(ClaudeClient cliente, Ferramentas ferramentas, Action<string
         var usadas = new List<string>();
         _mensagens.Add(new JsonObject { ["role"] = "user", ["content"] = pergunta });
 
-        for (int volta = 0; volta < MaxVoltas; volta++)
+        for (int volta = 0; volta < maxVoltas; volta++)
         {
             // Checa antes de cada chamada, inclusive no meio de um loop de ferramentas.
             if (OrcamentoAtingido)
@@ -100,6 +101,7 @@ public class Agente(ClaudeClient cliente, Ferramentas ferramentas, Action<string
             _mensagens.Add(new JsonObject { ["role"] = "user", ["content"] = resultados });
         }
 
+        log?.Invoke($"[limite] {maxVoltas} voltas; ferramentas: {string.Join(", ", usadas)}");
         const string desisto = "Não consegui concluir. Vou precisar passar você para um atendente humano.";
         _mensagens.Add(new JsonObject { ["role"] = "assistant", ["content"] = desisto });
         return new(desisto, usadas);

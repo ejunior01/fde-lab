@@ -1,16 +1,11 @@
-using System.Net;
-using System.Text;
 using System.Text.Json.Nodes;
+using static AgenteLoja.Falsos;
 
 namespace AgenteLoja;
 
 /// <summary>Critérios de aceite de specs/001-orcamento-de-tokens, contra uma API falsa.</summary>
 public static class TestesOrcamento
 {
-    /// <summary>R6: ausente, vazio, não numérico ou menor ou igual a zero = sem orçamento.</summary>
-    public static long? LerOrcamento(string? valor) =>
-        long.TryParse(valor, out long n) && n > 0 ? n : null;
-
     public static async Task<bool> RodarAsync(BuscaBm25 busca)
     {
         int falhas = 0;
@@ -72,50 +67,9 @@ public static class TestesOrcamento
 
         // CA5: valores inválidos de LOJA_ORCAMENTO_TOKENS.
         Checar("CA5 valores inválidos = sem orçamento",
-            new[] { null, "", "  ", "abc", "0", "-5", "1e3" }.All(v => LerOrcamento(v) is null) && LerOrcamento("50000") == 50000);
+            new[] { null, "", "  ", "abc", "0", "-5", "1e3" }.All(v => Configuracao.LerOrcamento(v) is null) && Configuracao.LerOrcamento("50000") == 50000);
 
         Console.WriteLine(falhas == 0 ? "Orçamento: tudo certo." : $"Orçamento: {falhas} falha(s).");
         return falhas == 0;
-    }
-
-    static ClaudeClient Cliente(ApiFalsa api) => new("chave-falsa", "modelo-falso", "http://api.falsa", api);
-
-    static JsonObject ComUso(JsonObject r, Uso u)
-    {
-        r["usage"] = new JsonObject
-        {
-            ["input_tokens"] = u.Entrada,
-            ["cache_creation_input_tokens"] = u.GravacaoCache,
-            ["cache_read_input_tokens"] = u.LeituraCache,
-            ["output_tokens"] = u.Saida,
-        };
-        return r;
-    }
-
-    static JsonObject Texto(string texto, Uso u) => ComUso(new JsonObject
-    {
-        ["stop_reason"] = "end_turn",
-        ["content"] = new JsonArray(new JsonObject { ["type"] = "text", ["text"] = texto }),
-    }, u);
-
-    static JsonObject PedeFerramenta(string nome, JsonObject entrada, Uso u) => ComUso(new JsonObject
-    {
-        ["stop_reason"] = "tool_use",
-        ["content"] = new JsonArray(new JsonObject { ["type"] = "tool_use", ["id"] = "toolu_1", ["name"] = nome, ["input"] = entrada }),
-    }, u);
-
-    /// <summary>Devolve as respostas na ordem e conta as chamadas.</summary>
-    sealed class ApiFalsa(params JsonObject[] respostas) : HttpMessageHandler
-    {
-        readonly Queue<JsonObject> _fila = new(respostas);
-        public int Chamadas { get; private set; }
-
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage req, CancellationToken ct)
-        {
-            Chamadas++;
-            var corpo = _fila.Count > 0 ? _fila.Dequeue().ToJsonString() : """{"error":"sem resposta"}""";
-            var status = corpo.Contains("\"error\"") ? HttpStatusCode.BadRequest : HttpStatusCode.OK;
-            return Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent(corpo, Encoding.UTF8, "application/json") });
-        }
     }
 }

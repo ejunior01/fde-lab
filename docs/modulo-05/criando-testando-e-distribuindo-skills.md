@@ -115,6 +115,8 @@ Uma skill pode conter **instruções** que o agente segue e **scripts** que ele 
 > 1. Escreva uma skill `atendimento-de-troca` que ensina o fluxo de uma troca usando as ferramentas do servidor MCP do exemplo 07: consultar o pedido, buscar a política certa, verificar o prazo e, só com confirmação, abrir o chamado.
 > 2. Monte as duas listas de ativação (deve e não deve) com 5 pedidos cada.
 > 3. Rode no Claude Code com o servidor do exemplo 07 configurado e anote acertos e erros de ativação.
+>
+> Tente antes de olhar. Uma solução está em [`07-mcp-servidor/skills`](https://github.com/ejunior01/fde-lab/tree/main/07-mcp-servidor/skills), com as listas de ativação. O `testar` do exemplo 07 confere que cada consulta sugerida pela skill acha a política certa, e foi assim que um defeito da primeira versão apareceu: a consulta de garantia misturava prazo e procedimento.
 {: .tip }
 
 ## Verificação de conhecimento

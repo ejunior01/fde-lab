@@ -204,6 +204,8 @@ pedido vago
 > 2. Escreva o `design.md` com pelo menos uma alternativa descartada.
 > 3. Peça a um agente que implemente **só a partir dos três arquivos**, numa sessão nova.
 > 4. Desligue a mudança e confirme que os testes falham.
+>
+> Tente antes de olhar. Uma solução está em [`specs/002-limite-de-voltas-configuravel`](https://github.com/ejunior01/fde-lab/tree/main/specs/002-limite-de-voltas-configuravel), com os testes em `TestesVoltas.cs` (`dotnet run -- testar-voltas`). Com o limite fixo em 8, o CA1 falha.
 {: .tip }
 
 ## Verificação de conhecimento

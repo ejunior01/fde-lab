@@ -78,6 +78,25 @@ public static class Cliente
         string textoPrompt = string.Concat(prompt.Messages.Select(m => (m.Content as TextContentBlock)?.Text));
         Conferir(textoPrompt.Contains("tom formal") && textoPrompt.Contains("cafeteira chegou quebrada"), "prompt preenchido com os argumentos");
 
+        // A skill atendimento-de-troca depende deste servidor: os nomes que ela cita precisam existir,
+        // e as consultas que ela sugere precisam achar a política certa.
+        string skill = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "skills", "atendimento-de-troca", "SKILL.md"));
+        var citadas = System.Text.RegularExpressions.Regex.Matches(skill, @"`([a-z]+_(?:consultar|buscar|abrir))`")
+            .Select(m => m.Groups[1].Value).Distinct().Order().ToList();
+        Conferir(citadas.SequenceEqual(ferramentas.Select(f => f.Name).Order()), $"skill cita só ferramentas que existem: {string.Join(", ", citadas)}");
+        foreach (var (consulta, arquivo, trecho) in new[]
+        {
+            ("devolução arrependimento prazo", "trocas.md", "7 dias"),
+            ("troca tamanho cor prazo", "trocas.md", "30 dias"),
+            ("garantia prazo defeito", "garantia.md", "12 meses"),
+            ("acionar garantia chamado foto", "garantia.md", "foto"),
+        })
+        {
+            Conferir(skill.Contains($"`{consulta}`"), $"skill sugere a consulta '{consulta}'");
+            var achado = Texto(await cliente.CallToolAsync("politicas_buscar", new Dictionary<string, object?> { ["consulta"] = consulta, ["quantos"] = 1 }));
+            Conferir(achado.StartsWith($"[{arquivo}]") && achado.Contains(trecho), $"'{consulta}' acha [{arquivo}] com '{trecho}'");
+        }
+
         // Outro cliente, outro processo de servidor: a identidade muda pela configuração.
         await using var outro = await ConectarAsync("C-02");
         var dele = await outro.CallToolAsync("pedidos_consultar", new Dictionary<string, object?> { ["numero"] = "2001" });

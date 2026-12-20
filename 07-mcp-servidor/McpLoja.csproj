@@ -16,5 +16,6 @@
     <!-- A mesma busca e as mesmas políticas do exemplo 03. -->
     <Compile Include="../03-agente-dotnet/BuscaBm25.cs" LinkBase="Compartilhado" />
     <None Include="../03-agente-dotnet/dados/**" LinkBase="dados" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="skills/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

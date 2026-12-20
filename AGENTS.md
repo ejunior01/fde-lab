@@ -8,6 +8,7 @@ Repositório de estudo para Forward Deployed Engineer: exemplos de código numer
 - Testes que rodam sem chave de API:
   - `cd 03-agente-dotnet && dotnet run -- eval-busca` (deve dar 20/20)
   - `cd 03-agente-dotnet && dotnet run -- testar-orcamento` (deve terminar com "Orçamento: tudo certo.")
+  - `cd 03-agente-dotnet && dotnet run -- testar-voltas` (deve terminar com "Voltas: tudo certo.")
   - `cd 05-workflow-maf && dotnet run -- grafo`
   - `cd 07-mcp-servidor && dotnet run -- testar` (deve terminar com "Tudo certo.")
   - `cd 08-agente-ts && npm install && npm run tipos && npm run testar` (deve terminar com "Mastra: tudo certo.")

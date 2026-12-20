@@ -1,0 +1,18 @@
+{
+  "skill": "atendimento-de-troca",
+  "como_usar": "Rode cada pedido numa sessão nova com o servidor loja-aurora configurado e anote se a skill foi carregada.",
+  "deve_ativar": [
+    "Quero devolver a mochila do pedido 1003",
+    "Me arrependi da compra da cafeteira, ainda dá tempo?",
+    "A cafeteira do pedido 1002 chegou com defeito",
+    "Comprei uma camiseta no tamanho errado, como troco?",
+    "Posso trocar a cor do produto que recebi semana passada?"
+  ],
+  "nao_deve_ativar": [
+    "Onde está meu pedido 1001?",
+    "Quanto custa o frete para Recife?",
+    "Posso parcelar no cartão?",
+    "Esqueci minha senha",
+    "Oi, tudo bem?"
+  ]
+}
