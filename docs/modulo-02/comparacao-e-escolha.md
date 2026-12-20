@@ -9,21 +9,39 @@ atualizado: 2026-12-20
 
 ## Lado a lado
 
-| | Claude Code | Codex | OpenCode | Copilot | Kiro | Antigravity |
-|---|---|---|---|---|---|---|
-| **Fabricante** | Anthropic | OpenAI | Comunidade (SST) | GitHub | AWS | Google |
-| **Código aberto** | Não | O CLI, sim | Sim (MIT) | Não | Não | Não |
-| **Modelos** | Claude | OpenAI | Qualquer, inclusive locais | Vários, com seletor | Vários | Gemini e compatíveis |
-| **Superfícies** | Terminal, IDE, desktop, web | CLI, IDE, desktop, nuvem | Terminal, desktop, IDE, SDK | IDE, CLI, github.com, nuvem | IDE, CLI | Desktop, IDE, CLI, SDK |
-| **Instruções** | `CLAUDE.md` (e `AGENTS.md` por importação) | `AGENTS.md` | `AGENTS.md` | `copilot-instructions.md`, `.instructions.md`, `AGENTS.md` | Steering | Regras do projeto |
-| **Skills** | Sim | Sim | Sim | Sim | Sim | — |
-| **MCP** | Sim | Sim | Sim | Sim, com o do GitHub embutido | Sim | — |
-| **Planejar antes** | Plan mode | Plan mode | Agente plan | `/plan` | Specs | Plano como artifact |
-| **Multiagente** | Subagentes | Subagentes e worktrees | Subagentes e sessões paralelas | Agentes próprios e coding agent | Tarefas em ondas | Agent Manager |
-| **Isolamento** | Permissões, hooks e sandbox | Sandbox do sistema operacional; contêiner na nuvem | Permissões por ferramenta | Contêiner na nuvem (coding agent) | Permissões | — |
-| **Ponto forte** | Verificação e extensibilidade | Sandbox por padrão | Liberdade de modelo e auditoria | Fluxo do GitHub | Rastreabilidade | Evidência visível |
+### Terminal e código aberto: Claude Code, Codex e OpenCode
 
-> **Como ler a tabela**
+| | Claude Code | Codex | OpenCode |
+|---|---|---|---|
+| **Fabricante** | Anthropic | OpenAI | Comunidade (SST) |
+| **Código aberto** | Não | O CLI, sim | Sim (MIT) |
+| **Modelos** | Claude | OpenAI | Qualquer, inclusive locais |
+| **Superfícies** | Terminal, IDE, desktop, web | CLI, IDE, desktop, nuvem | Terminal, desktop, IDE, SDK |
+| **Instruções** | `CLAUDE.md` (e `AGENTS.md` por importação) | `AGENTS.md` | `AGENTS.md` |
+| **Skills** | Sim | Sim | Sim |
+| **MCP** | Sim | Sim | Sim |
+| **Planejar antes** | Plan mode | Plan mode | Agente plan |
+| **Multiagente** | Subagentes | Subagentes e worktrees | Subagentes e sessões paralelas |
+| **Isolamento** | Permissões, hooks e sandbox | Sandbox do sistema operacional; contêiner na nuvem | Permissões por ferramenta |
+| **Ponto forte** | Verificação e extensibilidade | Sandbox por padrão | Liberdade de modelo e auditoria |
+
+### Plataformas: Copilot, Kiro e Antigravity
+
+| | Copilot | Kiro | Antigravity |
+|---|---|---|---|
+| **Fabricante** | GitHub | AWS | Google |
+| **Código aberto** | Não | Não | Não |
+| **Modelos** | Vários, com seletor | Vários | Gemini e compatíveis |
+| **Superfícies** | IDE, CLI, github.com, nuvem | IDE, CLI | Desktop, IDE, CLI, SDK |
+| **Instruções** | `copilot-instructions.md`, `.instructions.md`, `AGENTS.md` | Steering | — |
+| **Skills** | Sim | Sim | — |
+| **MCP** | Sim, com o do GitHub embutido | Sim | — |
+| **Planejar antes** | `/plan` | Specs | Plano como artifact |
+| **Multiagente** | Agentes próprios e coding agent | Tarefas em ondas | Agent Manager |
+| **Isolamento** | Contêiner na nuvem (coding agent) | Permissões | — |
+| **Ponto forte** | Fluxo do GitHub | Rastreabilidade | Evidência visível |
+
+> **Como ler as tabelas**
 >
 > Um "—" quer dizer que não encontrei a informação na documentação oficial consultada, não que o recurso não exista. As ferramentas convergem rápido: quase tudo que um tem, os outros ganham em alguns meses. Escolha pelo que é estrutural (licença, modelos, onde roda, integração com o fluxo do cliente), não por um recurso do mês.
 {: .note }
