@@ -22,13 +22,12 @@ public class Ferramentas(string clienteId)
 
     readonly List<string> _chamados = [];
 
-    public IList<AITool> Todas() =>
-    [
-        AIFunctionFactory.Create(ConsultarPedido, "consultar_pedido"),
+    public IList<AITool> Todas() => [ConsultaDePedido, AberturaDeChamado];
 
-        // Efeito colateral: este invólucro faz o agente parar e pedir aprovação antes de executar.
-        new ApprovalRequiredAIFunction(AIFunctionFactory.Create(AbrirChamado, "abrir_chamado")),
-    ];
+    public AITool ConsultaDePedido => AIFunctionFactory.Create(ConsultarPedido, "consultar_pedido");
+
+    // Efeito colateral: este invólucro faz o agente parar e pedir aprovação antes de executar.
+    public AITool AberturaDeChamado => new ApprovalRequiredAIFunction(AIFunctionFactory.Create(AbrirChamado, "abrir_chamado"));
 
     [Description("Consulta situação, produto e dias desde a entrega de um pedido do cliente logado. Se o cliente não informou o número, pergunte antes.")]
     object ConsultarPedido([Description("Número do pedido, só dígitos, ex.: 1001")] string numero)

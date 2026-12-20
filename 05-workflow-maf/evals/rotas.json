@@ -1,0 +1,19 @@
+[
+  { "pergunta": "Me arrependi da compra, quero devolver", "especialista": "trocas", "depois": "E em quanto tempo cai o reembolso?" },
+  { "pergunta": "A camiseta ficou pequena, dá para trocar?", "especialista": "trocas" },
+  { "pergunta": "Meu liquidificador chegou quebrado", "especialista": "trocas" },
+  { "pergunta": "Derrubei o celular, a garantia cobre?", "especialista": "trocas" },
+
+  { "pergunta": "Qual o prazo de entrega para capital?", "especialista": "entregas", "depois": "E o frete é grátis a partir de quanto?" },
+  { "pergunta": "Cadê meu pedido 1001?", "especialista": "entregas" },
+  { "pergunta": "Meu pacote sumiu, acho que foi extraviado", "especialista": "entregas" },
+  { "pergunta": "Posso mudar o endereço de entrega?", "especialista": "entregas" },
+
+  { "pergunta": "Em quantas vezes posso parcelar?", "especialista": "financeiro", "depois": "E tem desconto no Pix?" },
+  { "pergunta": "Meu boleto venceu, e agora?", "especialista": "financeiro" },
+  { "pergunta": "Esqueci minha senha", "especialista": "financeiro" },
+  { "pergunta": "Como funcionam os pontos?", "especialista": "financeiro" },
+
+  { "pergunta": "Oi, tudo bem?", "especialista": "triagem" },
+  { "pergunta": "Escreva um poema sobre o mar", "especialista": "triagem" }
+]

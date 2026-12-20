@@ -38,9 +38,14 @@ public partial class BuscaBm25
             _emQuantos[termo] = _emQuantos.GetValueOrDefault(termo) + 1;
     }
 
-    /// <summary>Chunking: cada seção "## " vira um trecho, para não cortar uma regra no meio.</summary>
-    public static BuscaBm25 DePasta(string pasta) => new(
-        Directory.GetFiles(pasta, "*.md").Order().SelectMany(caminho =>
+    /// <summary>
+    /// Chunking: cada seção "## " vira um trecho, para não cortar uma regra no meio.
+    /// Se arquivos forem informados, só eles entram no índice.
+    /// </summary>
+    public static BuscaBm25 DePasta(string pasta, params string[] arquivos) => new(
+        Directory.GetFiles(pasta, "*.md").Order()
+            .Where(caminho => arquivos.Length == 0 || arquivos.Contains(Path.GetFileName(caminho)))
+            .SelectMany(caminho =>
             File.ReadAllText(caminho).ReplaceLineEndings("\n").Split("\n## ").Skip(1).Select(secao =>
             {
                 int fim = secao.IndexOf('\n');
