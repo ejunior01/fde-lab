@@ -3,7 +3,7 @@ title: Observabilidade de agentes
 description: Traces, métricas e logs de agentes com OpenTelemetry e as convenções gen_ai, spans de agente, chamada ao modelo e ferramenta, dados sensíveis e o que monitorar em produção.
 modulo: "Módulo 08 · Construção de agentes"
 modulo_url: /modulo-08/
-unidade: Unidade 5 de 6
+unidade: Unidade 5 de 8
 atualizado: 2026-12-20
 ---
 

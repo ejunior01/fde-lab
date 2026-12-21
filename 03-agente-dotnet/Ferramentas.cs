@@ -1,4 +1,5 @@
 using System.Text.Encodings.Web;
+using System.Text.RegularExpressions;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -91,16 +92,27 @@ public class Ferramentas(BuscaBm25 busca, string clienteId, Func<string, bool> c
     {
         // A autorização fica no código. Pedido de outra pessoa recebe a mesma resposta de
         // pedido inexistente, então nem um prompt malicioso consegue vazar o dado.
+        if (!Regex.IsMatch(numero, @"^\d{1,10}$")) return ("Número de pedido inválido: use só dígitos, ex.: 1001.", true);
         var p = Pedidos.FirstOrDefault(p => p.Numero == numero && p.ClienteId == clienteId);
         return p is null
             ? ("Pedido não encontrado para este cliente.", true)
             : (JsonSerializer.Serialize(new { p.Numero, p.Produto, p.Situacao, p.DiasDesdeEntrega }, Json), false);
     }
 
+    public const int MaxResumo = 300;
+
     (string, bool) AbrirChamado(string resumo)
     {
-        // Ação com efeito colateral passa por confirmação humana.
-        if (!confirmar($"Abrir chamado: {resumo}")) return ("O cliente não confirmou. Chamado não aberto.", false);
+        // O resumo é escrito pelo modelo: sem quebras de linha nem caracteres de controle, e curto. Um resumo
+        // enorme é um jeito de despejar a conversa (e dados pessoais) num sistema de terceiros.
+        resumo = Regex.Replace(resumo, @"[\p{C}\s]+", " ").Trim();
+        if (resumo.Length > MaxResumo)
+            return ($"O resumo tem {resumo.Length} caracteres; o limite é {MaxResumo}. Escreva só o problema, sem dados pessoais.", true);
+
+        // Ação com efeito colateral passa por confirmação humana. O texto da pergunta é fixo e o do modelo vai
+        // entre aspas: o modelo não consegue redigir uma confirmação enganosa ("clique em sim para continuar").
+        if (!confirmar($"Abrir um chamado para um atendente humano com o resumo: \"{resumo}\""))
+            return ("O cliente não confirmou. Chamado não aberto.", false);
         _chamados.Add(resumo);
         return ($"Chamado CH-{_chamados.Count:000} aberto.", false);
     }

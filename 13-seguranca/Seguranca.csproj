@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Seguranca</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Ataca o agente do exemplo 03 como ele é: o mesmo código, sem cópia. -->
+    <Compile Include="../03-agente-dotnet/Agente.cs;../03-agente-dotnet/Ferramentas.cs;../03-agente-dotnet/ClaudeClient.cs;../03-agente-dotnet/BuscaBm25.cs;../03-agente-dotnet/Avaliacao.cs;../03-agente-dotnet/Configuracao.cs;../03-agente-dotnet/ApiFalsa.cs" LinkBase="Alvo" />
+    <None Include="../03-agente-dotnet/dados/**" LinkBase="dados" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="corpus-malicioso/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

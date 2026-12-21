@@ -3,7 +3,7 @@ title: Um agente, vários agentes, workflows e intervenção humana
 description: Quando usar workflow, agente único ou multiagente, os padrões de composição da Anthropic, custo de tokens de sistemas multiagente, aprovação humana, pausas duráveis e memória.
 modulo: "Módulo 08 · Construção de agentes"
 modulo_url: /modulo-08/
-unidade: Unidade 4 de 6
+unidade: Unidade 4 de 8
 atualizado: 2026-12-20
 ---
 

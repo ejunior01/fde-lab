@@ -16,6 +16,9 @@ Exemplos de estudo para FDE (Forward Deployed Engineer): de como uma LLM funcion
 | [08-agente-ts](08-agente-ts) | O agente em TypeScript com Vercel AI SDK 7 e Mastra | `npm install && npm run testar` |
 | [09-observabilidade](09-observabilidade) | Traces OpenTelemetry `gen_ai` de um agente MAF | `dotnet run` |
 | [10-segundo-cerebro](10-segundo-cerebro) | Base de conhecimento em Markdown, compartilhada por agentes via MCP | `dotnet run -- testar` |
+| [11-rag-dotnet](11-rag-dotnet) | RAG completo: embeddings locais, PostgreSQL full-text + pgvector, RRF, citações | `dotnet run -- testar` |
+| [12-agente-voz](12-agente-voz) | Agente de voz com Whisper e Piper locais, frases em streaming e DTMF | `dotnet run -- testar` |
+| [13-seguranca](13-seguranca) | Ataques contra o agente 03 com um modelo comprometido simulado | `dotnet run -- testar` |
 
 Rode cada comando dentro da pasta do exemplo. Requisitos: .NET 8 ou mais novo (do 04 em diante, .NET 10) e Python 3.10 ou mais novo.
 

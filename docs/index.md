@@ -37,11 +37,11 @@ A trilha segue a ementa da formação de IA da branas.io, na ordem que faz mais 
 |---|---|---|
 | 1 | [01 · LLMs]({{ '/modulo-01/' | relative_url }}) | <span class="selo ok">3 unidades</span> |
 | 2 | [03 · Context Engineering]({{ '/modulo-03/' | relative_url }}) | <span class="selo ok">3 unidades</span> |
-| 3 | [09 · RAG]({{ '/modulo-09/' | relative_url }}) | <span class="selo ok">3 unidades</span> |
+| 3 | [09 · RAG]({{ '/modulo-09/' | relative_url }}) | <span class="selo ok">4 unidades</span> e 1 exemplo |
 | 4 | [06 · MCP]({{ '/modulo-06/' | relative_url }}) | <span class="selo ok">3 unidades</span> e 1 exemplo |
 | 5 | [04 · Rules]({{ '/modulo-04/' | relative_url }}) e [05 · Skills]({{ '/modulo-05/' | relative_url }}) | <span class="selo ok">2 + 2 unidades</span> |
 | 6 | [07 · Spec-Driven Development]({{ '/modulo-07/' | relative_url }}) | <span class="selo ok">2 unidades e 1 spec</span> |
-| 7 | [08 · Construção de agentes]({{ '/modulo-08/' | relative_url }}) | <span class="selo ok">6 unidades</span> e 8 exemplos |
+| 7 | [08 · Construção de agentes]({{ '/modulo-08/' | relative_url }}) | <span class="selo ok">8 unidades</span> e 10 exemplos |
 | 8 | [02 · Harness]({{ '/modulo-02/' | relative_url }}) | <span class="selo ok">2 unidades</span> |
 | 9 | [10 · Second Brain]({{ '/modulo-10/' | relative_url }}) | <span class="selo ok">2 unidades e 1 exemplo</span> |
 | 10 | [11 · OpenClaw]({{ '/modulo-11/' | relative_url }}) | <span class="selo ok">2 unidades</span> |

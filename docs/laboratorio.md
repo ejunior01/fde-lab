@@ -19,6 +19,9 @@ Todos os exemplos estão no [repositório fde-lab](https://github.com/ejunior01/
 | [08-agente-ts](https://github.com/ejunior01/fde-lab/tree/main/08-agente-ts) | O agente em TypeScript com Vercel AI SDK 7 e Mastra | Node.js 22 | `npm install && npm run testar` |
 | [09-observabilidade](https://github.com/ejunior01/fde-lab/tree/main/09-observabilidade) | Traces OpenTelemetry `gen_ai` de um agente MAF | .NET 10 | `dotnet run` |
 | [10-segundo-cerebro](https://github.com/ejunior01/fde-lab/tree/main/10-segundo-cerebro) | Segundo cérebro: notas em Markdown, busca e servidor MCP com curadoria | .NET 10 | `dotnet run -- testar` |
+| [11-rag-dotnet](https://github.com/ejunior01/fde-lab/tree/main/11-rag-dotnet) | RAG completo em .NET: embeddings locais, PostgreSQL full-text + pgvector, RRF e citações | .NET 10 e PostgreSQL com pgvector | `dotnet run -- testar` |
+| [12-agente-voz](https://github.com/ejunior01/fde-lab/tree/main/12-agente-voz) | Agente de voz: Whisper e Piper locais, números, frases em streaming, interrupção e DTMF | .NET 10 (Piper e ffmpeg para o áudio) | `dotnet run -- testar` |
+| [13-seguranca](https://github.com/ejunior01/fde-lab/tree/main/13-seguranca) | Ataques contra o agente 03 com um modelo comprometido simulado | .NET 8 | `dotnet run -- testar` |
 | [specs/001-orcamento-de-tokens](https://github.com/ejunior01/fde-lab/tree/main/specs/001-orcamento-de-tokens) | Spec de uma funcionalidade do 03 (módulo 07) | .NET 8 | `cd 03-agente-dotnet && dotnet run -- testar-orcamento` |
 
 > **Chave de API**

@@ -3,7 +3,7 @@ title: Evals e deploy
 description: Como avaliar agentes (tarefas, tentativas, transcrições, graders, pass@k e pass^k, evals de capacidade e de regressão) e como levar um agente para produção com CI, limites, segredos, estado durável e implantação gradual.
 modulo: "Módulo 08 · Construção de agentes"
 modulo_url: /modulo-08/
-unidade: Unidade 6 de 6
+unidade: Unidade 6 de 8
 atualizado: 2026-12-20
 ---
 

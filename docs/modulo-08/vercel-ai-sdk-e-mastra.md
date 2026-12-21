@@ -3,7 +3,7 @@ title: Vercel AI SDK e Mastra
 description: O agente da loja em TypeScript com o Vercel AI SDK 7 (ToolLoopAgent, Zod, aprovação de ferramentas, streaming) e com o Mastra (agentes, hooks, workflows e memória), testado com um modelo falso.
 modulo: "Módulo 08 · Construção de agentes"
 modulo_url: /modulo-08/
-unidade: Unidade 3 de 6
+unidade: Unidade 3 de 8
 atualizado: 2026-12-20
 ---
 

@@ -3,7 +3,7 @@ title: Microsoft Agent Framework passo a passo
 description: Agente, ferramentas, sessão, aprovação humana, middleware, workflows, handoff e checkpoints no MAF, com os problemas reais encontrados nos exemplos.
 modulo: "Módulo 08 · Construção de agentes"
 modulo_url: /modulo-08/
-unidade: Unidade 2 de 6
+unidade: Unidade 2 de 8
 atualizado: 2026-12-20
 ---
 

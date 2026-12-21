@@ -3,7 +3,7 @@ title: Ingestão, chunking e embeddings
 description: De onde vem o RAG, como preparar documentos, as estratégias de chunking e o que é um embedding, com exemplos em .NET.
 modulo: "Módulo 09 · RAG"
 modulo_url: /modulo-09/
-unidade: Unidade 1 de 3
+unidade: Unidade 1 de 4
 atualizado: 2026-12-20
 ---
 

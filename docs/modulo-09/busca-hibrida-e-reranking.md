@@ -3,7 +3,7 @@ title: Vector stores, busca híbrida e reranking
 description: Índices vetoriais no PostgreSQL com pgvector, busca híbrida com Reciprocal Rank Fusion, reranking e a técnica de Contextual Retrieval da Anthropic.
 modulo: "Módulo 09 · RAG"
 modulo_url: /modulo-09/
-unidade: Unidade 2 de 3
+unidade: Unidade 2 de 4
 atualizado: 2026-12-20
 ---
 

@@ -10,12 +10,16 @@ public sealed class ApiFalsa(params JsonObject[] respostas) : HttpMessageHandler
     readonly Queue<JsonObject> _fila = new(respostas);
     public int Chamadas { get; private set; }
 
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage req, CancellationToken ct)
+    /// <summary>Os corpos enviados ao modelo: é aqui que se vê se um dado vazou para o contexto.</summary>
+    public List<string> Enviados { get; } = [];
+
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage req, CancellationToken ct)
     {
+        Enviados.Add(req.Content is null ? "" : await req.Content.ReadAsStringAsync(ct));
         Chamadas++;
         var corpo = _fila.Count > 0 ? _fila.Dequeue().ToJsonString() : """{"error":"sem resposta"}""";
         var status = corpo.Contains("\"error\"") ? HttpStatusCode.BadRequest : HttpStatusCode.OK;
-        return Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent(corpo, Encoding.UTF8, "application/json") });
+        return new HttpResponseMessage(status) { Content = new StringContent(corpo, Encoding.UTF8, "application/json") };
     }
 }
 

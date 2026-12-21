@@ -31,6 +31,8 @@
       url: /modulo-09/busca-hibrida-e-reranking/
     - titulo: Citações, avaliação e falhas
       url: /modulo-09/citacoes-avaliacao-e-falhas/
+    - titulo: RAG de ponta a ponta em .NET
+      url: /modulo-09/rag-em-dotnet/
 
 - titulo: "Módulo 06 · MCP"
   url: /modulo-06/
@@ -81,6 +83,10 @@
       url: /modulo-08/observabilidade/
     - titulo: Evals e deploy
       url: /modulo-08/evals-e-deploy/
+    - titulo: Agentes de voz
+      url: /modulo-08/agentes-de-voz/
+    - titulo: "Segurança: testando o raio de dano"
+      url: /modulo-08/seguranca-de-agentes/
 
 - titulo: "Módulo 02 · Harness"
   url: /modulo-02/

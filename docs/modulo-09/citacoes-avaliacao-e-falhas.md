@@ -3,7 +3,7 @@ title: Citações, avaliação e falhas
 description: Gerar respostas com citações verificáveis, avaliar recuperação e geração separadamente com métricas do RAGAS, e os sete pontos de falha de sistemas RAG.
 modulo: "Módulo 09 · RAG"
 modulo_url: /modulo-09/
-unidade: Unidade 3 de 3
+unidade: Unidade 3 de 4
 atualizado: 2026-12-20
 ---
 

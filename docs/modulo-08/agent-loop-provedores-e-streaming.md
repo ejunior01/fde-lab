@@ -3,7 +3,7 @@ title: O agent loop, provedores e streaming
 description: O loop de um agente em detalhe, as condições de parada, erros e retentativas, a abstração de provedores (IChatClient e LanguageModel) e o streaming de eventos da Messages API.
 modulo: "Módulo 08 · Construção de agentes"
 modulo_url: /modulo-08/
-unidade: Unidade 1 de 6
+unidade: Unidade 1 de 8
 atualizado: 2026-12-20
 ---
 
