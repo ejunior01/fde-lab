@@ -40,6 +40,30 @@ jobs:
       - name: Segundo cérebro
         run: dotnet run --project 10-segundo-cerebro --no-build -- testar
 
+  rag:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: so-para-o-ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      RAG_CONEXAO: Host=localhost;Username=postgres;Password=so-para-o-ci;Database=postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/fde-lab
+          key: modelo-e5-small-f80102d3
+      - name: RAG (indexa, avalia e confere citações)
+        run: dotnet run --project 11-rag-dotnet -- testar
+
   typescript:
     runs-on: ubuntu-latest
     defaults:

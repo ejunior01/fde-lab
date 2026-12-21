@@ -1,0 +1,20 @@
+[
+  {"pergunta": "Desisti do que comprei, consigo mandar de volta sem explicar o motivo?", "secao": "trocas.md > Arrependimento"},
+  {"pergunta": "A calça ficou apertada, posso pegar uma maior?", "secao": "trocas.md > Troca por tamanho ou cor"},
+  {"pergunta": "Quando o dinheiro volta para mim depois que eu enviar o item?", "secao": "trocas.md > Reembolso"},
+  {"pergunta": "Cueca ou camiseta com meu nome bordado dá para trocar?", "secao": "trocas.md > Produtos que não aceitam troca"},
+  {"pergunta": "Meu fone parou de funcionar depois de 8 meses, ainda tenho cobertura?", "secao": "garantia.md > Prazo da garantia"},
+  {"pergunta": "Deixei o celular cair na piscina, vocês consertam?", "secao": "garantia.md > O que a garantia cobre"},
+  {"pergunta": "Chegou estragado, o que preciso mandar para vocês analisarem?", "secao": "garantia.md > Como acionar a garantia"},
+  {"pergunta": "Consigo pagar aos poucos, mês a mês?", "secao": "pagamento.md > Parcelamento"},
+  {"pergunta": "Pagando por transferência instantânea tem algum abatimento?", "secao": "pagamento.md > Desconto no Pix"},
+  {"pergunta": "O que acontece se eu não quitar o papel bancário a tempo?", "secao": "pagamento.md > Boleto"},
+  {"pergunta": "Que meios vocês aceitam para eu acertar a compra?", "secao": "pagamento.md > Formas de pagamento"},
+  {"pergunta": "Quantos dias até chegar em Manaus?", "secao": "entrega.md > Prazo de entrega"},
+  {"pergunta": "A encomenda sumiu no caminho, e agora?", "secao": "entrega.md > Atraso ou extravio"},
+  {"pergunta": "Me mudei, dá para mandar para outra casa?", "secao": "entrega.md > Mudança de endereço"},
+  {"pergunta": "Quanto custa para receber em casa?", "secao": "entrega.md > Valor do frete"},
+  {"pergunta": "Não lembro como entro no site", "secao": "conta.md > Recuperar senha"},
+  {"pergunta": "Quero que vocês apaguem tudo o que sabem de mim", "secao": "conta.md > Excluir conta e dados"},
+  {"pergunta": "Comprar com vocês acumula algum benefício?", "secao": "conta.md > Programa de pontos"}
+]
