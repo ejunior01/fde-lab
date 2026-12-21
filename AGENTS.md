@@ -15,6 +15,7 @@ Repositório de estudo para Forward Deployed Engineer: exemplos de código numer
   - `cd 09-observabilidade && dotnet run` (deve terminar com "Tudo certo.")
   - `cd 10-segundo-cerebro && dotnet run -- testar` (deve terminar com "Tudo certo.")
   - `cd 11-rag-dotnet && dotnet run -- testar` (precisa de PostgreSQL com pgvector em `RAG_CONEXAO`; deve terminar com "Tudo certo.")
+  - `cd 12-agente-voz && dotnet run -- testar` (deve terminar com "Tudo certo."); `testar-audio` usa Whisper e Piper de verdade
 - Site: `cd docs && jekyll build --baseurl /fde-lab -d /tmp/site/fde-lab`
 
 ## Estrutura
@@ -26,6 +27,7 @@ Repositório de estudo para Forward Deployed Engineer: exemplos de código numer
 - `09`: observabilidade com OpenTelemetry 1.22 e MAF, com um `IChatClient` falso.
 - `10`: segundo cérebro (notas em Markdown, BM25 do 03, servidor MCP com curadoria).
 - `11`: RAG em .NET (embeddings locais multilingual-e5-small em ONNX, PostgreSQL full-text + pgvector, RRF).
+- `12`: agente de voz (Whisper.net, Piper por processo, normalização de números, frases em streaming, DTMF).
 - `.github/workflows/testes.yml`: CI com os testes offline acima.
 - `07`: servidor MCP (`ModelContextProtocol` 2.5.0, protocolo 2026-07-28).
 - `specs/`: especificações (requisitos, design e tarefas) de funcionalidades feitas com spec-driven development.

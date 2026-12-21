@@ -64,6 +64,27 @@ jobs:
       - name: RAG (indexa, avalia e confere citações)
         run: dotnet run --project 11-rag-dotnet -- testar
 
+  voz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Piper e ffmpeg
+        run: pip install piper-tts && sudo apt-get install -y -q ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/fde-lab/voz
+          key: voz-whisper-base-60ed5bc3-piper-faber-75e913eb
+      - name: Agente de voz (rápido)
+        run: dotnet run --project 12-agente-voz -- testar
+      - name: Agente de voz (Whisper e Piper de verdade)
+        run: dotnet run --project 12-agente-voz --no-build -- testar-audio
+
   typescript:
     runs-on: ubuntu-latest
     defaults:
